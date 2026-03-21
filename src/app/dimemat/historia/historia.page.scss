@@ -1,0 +1,52 @@
+.logo {
+  height: 80px; /* Ajusta el tamaño que prefieras */
+  object-fit: contain;
+}
+#global {
+  --background: #15384e;
+  --color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .logo {
+    height: 40px;
+    object-fit: contain;
+    margin: auto;
+  }
+}
+
+.empresa-content {
+  background: #f6f7fb;
+}
+
+.info-card {
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(21, 56, 78, 0.1);
+  padding: 4px;
+  margin-bottom: 20px;
+
+  ion-card-title {
+    color: #15384e;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  ion-card-content {
+    color: #333;
+    font-size: 15px;
+    line-height: 1.5;
+
+    ul {
+      padding-left: 16px;
+      list-style: disc;
+
+      li {
+        margin-bottom: 8px;
+      }
+    }
+  }
+}
+ion-back-button {
+  z-index: 10;
+}

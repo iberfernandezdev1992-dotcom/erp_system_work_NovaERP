@@ -1,0 +1,94 @@
+<ion-header class="header-double-segments">
+  <ion-toolbar id="global">
+    <img src="assets/onboarding/white.png" class="logo" alt="Logo Librería" />
+  </ion-toolbar>
+
+  <ion-segment *ngIf="categorias && categorias.length > 0" scrollable [(ngModel)]="categoriaSeleccionada"
+    (ionChange)="onCategoriaChange($event)" class="segment-categorias">
+    <ion-segment-button *ngFor="let categoria of categorias" [value]="categoria.id">
+      <ion-label>{{ categoria.nombre }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <ion-segment *ngIf="subcategorias && subcategorias.length > 0" scrollable [(ngModel)]="subcategoriaSeleccionada"
+    (ionChange)="onSubcategoriaChange($event)" class="segment-subcategorias">
+    <ion-segment-button *ngFor="let sub of subcategorias" [value]="sub.id">
+      <ion-label>{{ sub.nombre }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-list>
+    <ion-item *ngIf="!subcategorias.length">No hay subcategorías disponibles.</ion-item>
+  </ion-list>
+<ion-grid>
+  <ion-row>
+
+    <ion-col size="12" size-sm="6" size-md="4" size-lg="3"
+      *ngFor="let producto of productosFiltrados">
+
+      <ion-card class="product-card" button>
+
+        <!-- 🔥 BOTÓN COMPARTIR -->
+        <ion-button
+          fill="solid"
+          size="default"
+          class="btn-share-strong"
+          (click)="compartirProducto(producto, $event)">
+          <ion-icon name="share-social"></ion-icon>
+        </ion-button>
+
+        <!-- IMÁGENES -->
+        <div class="slider-container">
+          <div class="slider-wrapper">
+            <img *ngFor="let img of producto.galeria"
+              [src]="img.src"
+              [alt]="img.title"
+              class="slider-image"
+              (click)="openModal(producto, $event)" />
+          </div>
+        </div>
+
+        <ion-card-header>
+          <ion-card-title>
+            {{ producto.nombre }}
+            <div style="padding-top: 5px;"></div>
+            <span style="color: #666666;">
+              {{producto.codigos}}
+            </span>
+          </ion-card-title>
+
+          <ion-card-subtitle>
+            {{ producto.descripcion }}
+          </ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <p class="price"
+            *ngIf="!esInvitado"
+            [class.out-of-stock]="producto.stock !== 'EN STOCK'">
+            {{ producto.precio }} Bs
+          </p>
+
+          <p class="stock"
+            [class.out-of-stock]="producto.stock !== 'EN STOCK'">
+            {{ producto.stock }}
+          </p>
+
+        </ion-card-content>
+
+      </ion-card>
+
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+  <!-- Infinite Scroll -->
+  <ion-infinite-scroll #infiniteScroll threshold="100px" (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Cargando más productos...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

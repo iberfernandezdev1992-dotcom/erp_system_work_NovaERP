@@ -1,0 +1,41 @@
+<ion-content [fullscreen]="true" class="onboarding-content">
+  <swiper-container class="mySwiper" [initialSlide]="0" space-between="0" autoplay="true">
+    <swiper-slide *ngFor="let item of slides; let i = index">
+      <div class="slide-full">
+        <img class="img-bg" [src]="item.img" alt="Fondo slide" />
+
+        <div class="content-overlay">
+          <ion-card class="dd ion-text-center">
+            <h3>{{ item.title }}</h3>
+            <div class="desc">
+              <p>{{ item.desc }}</p>
+
+              <!-- Mostrar botón solo en el último slide -->
+              <ion-button
+                *ngIf="i === slides.length - 1"
+                id="color-app"
+                (click)="skip()"
+                expand="block"
+                shape="round"
+                size="large"
+              >
+                Iniciar
+              </ion-button>
+
+                  <!-- <ion-button
+                *ngIf="i === slides.length - 1"
+                id="color-app"
+                (click)="skipInvitado()"
+                expand="block"
+                shape="round"
+                size="large"
+              >
+                Iniciar como invitado
+              </ion-button> -->
+            </div>
+          </ion-card>
+        </div>
+      </div>
+    </swiper-slide>
+  </swiper-container>
+</ion-content>

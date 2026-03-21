@@ -1,0 +1,41 @@
+<ion-content [fullscreen]="true" class="login-content">
+  <div class="login-wrapper">
+    <img src="assets/onboarding/logo.png" class="logo" alt="Logo Librería" />
+
+    <h2 class="welcome-title">¡Bienvenido a tu distribuidora Dimemat!</h2>
+    <p class="welcome-subtitle">
+      Inicia sesión para explorar todos los productos y servicios exclusivos.
+    </p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <ion-item class="input-item" lines="none">
+        <ion-input placeholder="Correo electrónico" type="email" formControlName="email"
+          [class.invalid]="email.invalid && email.touched"></ion-input>
+      </ion-item>
+      <div *ngIf="email.invalid && email.touched" class="error-msg">Correo inválido</div>
+
+      <ion-item class="input-item" lines="none">
+        <ion-input placeholder="Contraseña" type="password" formControlName="password"
+          [class.invalid]="password.invalid && password.touched"></ion-input>
+      </ion-item>
+      <div *ngIf="password.invalid && password.touched" class="error-msg">
+        Contraseña requerida
+      </div>
+
+      <ion-button expand="block" shape="round" class="btn-primary" [disabled]="loginForm.invalid" type="submit">
+        Iniciar sesión
+      </ion-button>
+    </form>
+
+    <div class="guest-access">
+      <ion-button fill="clear" (click)="ingresarComoInvitado()">Ingresar como invitado</ion-button>
+    </div>
+    <div class="register-cta">
+      <span>¿No tenés cuenta?</span>
+
+    </div>
+    <ion-button fill="outline" size="small" shape="round" color="primary" (click)="registrar()">
+      Registrarse
+    </ion-button>
+  </div>
+</ion-content>

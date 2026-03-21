@@ -1,0 +1,93 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mis solicitudes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-accordion-group [multiple]="false">
+
+    <ion-accordion
+      *ngFor="let cotizacion of cotizaciones"
+      [value]="cotizacion.id"
+    >
+
+      <!-- CABECERA -->
+      <ion-item slot="header" lines="none" class="accordion-header">
+        <ion-label>
+          <h2>{{ cotizacion.codigo_cotizacion }}</h2>
+          <ion-badge
+            [color]="getEstadoColor(cotizacion.estado)"
+          >
+            {{ cotizacion.estado | uppercase }}
+          </ion-badge>
+        </ion-label>
+      </ion-item>
+
+      <!-- CONTENIDO -->
+      <div slot="content" class="accordion-content">
+
+        <!-- INFO GENERAL COMPACTA -->
+        <div class="info-grid">
+
+          <div class="info-item">
+            <span class="label">Fecha</span>
+            <span class="value">
+              {{ cotizacion.created_at | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+
+          <div class="info-item">
+            <span class="label">Vence</span>
+            <span class="value">
+              {{ cotizacion.fecha_expiracion | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+
+          <div class="info-item">
+            <span class="label">Pago</span>
+            <span class="value">
+              {{ cotizacion.detalle?.condiciones?.forma_pago }}
+            </span>
+          </div>
+
+          <div class="info-item">
+            <span class="label">Entrega</span>
+            <span class="value">
+              {{ cotizacion.detalle?.condiciones?.entrega }}
+            </span>
+          </div>
+
+        </div>
+
+        <!-- ÍTEMS -->
+        <div
+          class="items-box"
+          *ngIf="cotizacion.detalle?.items?.length"
+        >
+          <h3>Ítems solicitados</h3>
+
+          <div
+            class="item-row"
+            *ngFor="let item of cotizacion.detalle.items"
+          >
+            <div class="item-info">
+              <p class="producto">{{ item.producto }}</p>
+              <p class="detalle">
+                Cantidad: {{ item.cantidad }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </ion-accordion>
+
+  </ion-accordion-group>
+
+</ion-content>

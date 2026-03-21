@@ -1,0 +1,246 @@
+// ---------- HEADER Y TOOLBAR ----------
+ion-toolbar#global {
+  --background: #15384e;
+  --color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+
+  .logo {
+     height: 80px;
+
+    object-fit: contain;
+    margin: auto;
+  }
+}
+.product-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🔥 Botón compartir visible */
+.btn-share-strong {
+  position: absolute;
+  top: 12px;
+  right: 1px;
+  z-index: 50;
+
+  --background: #15384e;
+  --color: white;
+
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.30);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto hover */
+.btn-share-strong:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.40);
+}
+
+.btn-share-strong ion-icon {
+  font-size: 22px;
+}
+// ---------- CATEGORÍAS ----------
+ion-segment.segment-categorias {
+  background: #15384e;
+  padding: 6px 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+  display: flex;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  ion-segment-button {
+    --indicator-color: white;
+    --color-checked: #15384e;
+    --background-checked: white;
+    --color: white;
+    --border-radius: 20px;
+    margin: 4px 6px;
+    min-width: 100px;
+
+    ion-label {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+  }
+
+  ion-segment-button.segment-button-checked {
+    font-weight: 700;
+    color: #15384e;
+        min-width: auto;
+  }
+}
+
+// ---------- SUBCATEGORÍAS ----------
+ion-segment.segment-subcategorias {
+  background: #143042;
+  margin-top: 6px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border-bottom: 1px solid #1d2c38;
+  white-space: nowrap;
+  display: flex;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  ion-segment-button {
+    --background: #e0e0e0;
+    --background-checked: white;
+    --color: #333;
+    --color-checked: #15384e;
+    --border-radius: 16px;
+    margin: 3px 6px;
+    min-width: 90px;
+
+    ion-label {
+      font-size: 13px;
+      padding: 0 6px;
+      text-transform: capitalize;
+    }
+  }
+
+  ion-segment-button.segment-button-checked {
+    font-weight: 700;
+        min-width: auto;
+  }
+}
+
+// ---------- LOADING PERSONALIZADO ----------
+.custom-loading .loading-wrapper {
+  background: #ffffff;
+  color: #15384e;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+// ---------- GRILLA Y PRODUCTOS ----------
+ion-grid {
+  padding: 0 12px;
+}
+
+.product-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(21, 56, 78, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 20px rgba(21, 56, 78, 0.25);
+  }
+}
+
+.product-img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  border-bottom: 1px solid #eee;
+}
+
+ion-card-header {
+  padding-bottom: 4px;
+}
+
+ion-card-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #15384e;
+  // white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+ion-card-subtitle {
+  font-size: 13px;
+  color: #666;
+  height: 36px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+ion-card-content {
+  padding-top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-weight: 700;
+  color: #15384e;
+  font-size: 15px;
+}
+
+.stock {
+  font-size: 13px;
+  font-weight: 600;
+  color: #28a745;
+}
+
+.out-of-stock {
+  color: #dc3545 !important;
+}
+
+
+
+.slider-container {
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; /* para mejor scroll en iOS */
+  border-radius: 8px;
+}
+
+.slider-wrapper {
+  display: flex;
+}
+
+.slider-image {
+  flex: 0 0 100%; /* ancho 100% para que cada imagen ocupe todo el contenedor */
+  scroll-snap-align: start;
+  object-fit: contain;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  // height: 250px; /* ajusta altura a tu gusto */
+}
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .product-card {
+    margin: 8px; /* espacio entre columnas */
+  }
+
+  .slider-image {
+    height: 220px; /* opcional: ajusta la altura para tablets */
+  }
+
+  ion-card-title {
+    font-size: 17px; /* ligeramente más grande en tablets */
+  }
+
+  ion-card-subtitle {
+    font-size: 14px;
+  }
+}

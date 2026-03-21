@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Seleccionar vendedor</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="cancelar()">
+        Cerrar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-list class="vendedor-list">
+
+    <ion-card
+      *ngFor="let v of vendedores"
+      (click)="seleccionar(v)"
+      [class.selected]="vendedorSeleccionado?.id === v.id"
+    >
+      <ion-card-content class="vendedor-card">
+
+      <div class="avatar">
+
+  <!-- Si tiene imagen -->
+  <img  style="
+    width: 100px;
+    border-radius: 40px;
+    height: 100px;
+    object-fit: contain;
+"
+    *ngIf="v?.imagen_url; else defaultAvatar" 
+    [src]="v.imagen_url" 
+    alt="Avatar usuario"
+    class="avatar-img"
+  />
+
+  <!-- Template fallback -->
+  <ng-template #defaultAvatar>
+    <ion-icon name="person-circle-outline"></ion-icon>
+  </ng-template>
+
+</div>
+
+        <div class="info">
+          <h2>{{ v.name }}</h2>
+          <p class="rol">{{ v.rol | titlecase }}</p>
+          <p class="telefono">
+            <ion-icon name="call-outline"></ion-icon>
+            {{ v.celular }}
+          </p>
+        </div>
+
+        <ion-icon
+          *ngIf="vendedorSeleccionado?.id === v.id"
+          name="checkmark-circle"
+          class="check-icon"
+        ></ion-icon>
+
+      </ion-card-content>
+    </ion-card>
+
+  </ion-list>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="footer-actions">
+
+    <ion-button
+      expand="block"
+      color="primary"
+      [disabled]="!vendedorSeleccionado"
+      (click)="confirmar()"
+    >
+      Confirmar vendedor
+    </ion-button>
+
+  </ion-toolbar>
+</ion-footer>

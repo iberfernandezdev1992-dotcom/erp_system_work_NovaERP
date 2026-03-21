@@ -1,0 +1,114 @@
+<ion-content [fullscreen]="true" class="register-content">
+
+  <!-- Back personalizado -->
+  <ion-button
+    fill="solid"
+    shape="round"
+    class="back-custom"
+    (click)="goBack()">
+    <ion-icon name="arrow-back-outline"></ion-icon>
+  </ion-button>
+
+  <div class="register-wrapper">
+
+    <img src="assets/onboarding/logo.png" class="logo" alt="Logo Dimemat" />
+
+    <h2 class="title">Crear cuenta</h2>
+    <p class="subtitle">
+      Registrate para acceder a todos los productos y beneficios.
+    </p>
+
+    <form
+      [formGroup]="registerForm"
+      (ngSubmit)="onSubmit()"
+      class="register-form">
+
+      <!-- Nombre -->
+      <ion-item
+        lines="none"
+        class="input-item"
+        [class.invalid]="name?.invalid && name?.touched">
+
+        <ion-input
+          placeholder="Nombre completo"
+          type="text"
+          formControlName="name">
+        </ion-input>
+      </ion-item>
+
+      <div *ngIf="name?.invalid && name?.touched" class="error-msg">
+        El nombre es obligatorio
+      </div>
+
+      <!-- Email -->
+      <ion-item
+        lines="none"
+        class="input-item"
+        [class.invalid]="email?.invalid && email?.touched">
+
+        <ion-input
+          placeholder="Correo electrónico"
+          type="email"
+          formControlName="email">
+        </ion-input>
+      </ion-item>
+
+      <div *ngIf="email?.invalid && email?.touched" class="error-msg">
+        Correo inválido
+      </div>
+
+      <!-- Celular -->
+      <ion-item
+        lines="none"
+        class="input-item"
+        [class.invalid]="celular?.invalid && celular?.touched">
+
+        <ion-input
+          placeholder="Celular"
+          type="tel"
+          formControlName="celular">
+        </ion-input>
+      </ion-item>
+
+      <div *ngIf="celular?.invalid && celular?.touched" class="error-msg">
+        Celular requerido
+      </div>
+
+      <!-- Password -->
+      <ion-item
+        lines="none"
+        class="input-item"
+        [class.invalid]="password?.invalid && password?.touched">
+
+        <ion-input
+          placeholder="Contraseña"
+          type="password"
+          formControlName="password">
+        </ion-input>
+      </ion-item>
+
+      <div *ngIf="password?.invalid && password?.touched" class="error-msg">
+        Mínimo 6 caracteres
+      </div>
+
+      <ion-button
+        expand="block"
+        shape="round"
+        class="btn-primary"
+        type="submit"
+        [disabled]="registerForm.invalid || isLoading">
+        Crear cuenta
+      </ion-button>
+
+    </form>
+
+    <div class="login-link">
+      ¿Ya tenés cuenta?
+    </div>
+
+    <ion-button fill="clear" (click)="goToLogin()">
+      Iniciar sesión
+    </ion-button>
+
+  </div>
+</ion-content>

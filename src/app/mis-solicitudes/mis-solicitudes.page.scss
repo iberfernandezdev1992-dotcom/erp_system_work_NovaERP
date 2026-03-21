@@ -1,0 +1,84 @@
+/* CABECERA DEL ACORDEÓN */
+.accordion-header {
+  --padding-start: 12px;
+  --padding-end: 12px;
+
+  h2 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  ion-badge {
+    margin-top: 4px;
+  }
+}
+
+/* CONTENIDO */
+.accordion-content {
+  padding: 12px;
+  background: #fafafa;
+}
+
+/* INFO GENERAL */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.info-item {
+  background: #f1f3f6;
+  border-radius: 6px;
+  padding: 8px;
+
+  .label {
+    display: block;
+    font-size: 10px;
+    color: var(--ion-color-medium);
+    text-transform: uppercase;
+  }
+
+  .value {
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+/* ÍTEMS */
+.items-box {
+  background: var(--ion-color-light);
+  border-radius: 8px;
+  padding: 10px;
+
+  h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ion-color-medium);
+  }
+}
+
+.item-row {
+  padding: 6px 0;
+  border-bottom: 1px solid #e0e0e0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.item-info {
+  .producto {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .detalle {
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    color: var(--ion-color-medium);
+  }
+}

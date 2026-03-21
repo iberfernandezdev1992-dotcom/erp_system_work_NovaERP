@@ -1,0 +1,339 @@
+.logo {
+  height: 80px;
+  object-fit: contain;
+}
+
+ion-grid {
+  padding: 0 8px;
+}
+
+ion-col {
+  padding: 8px; /* Espaciado entre columnas */
+}
+.product-card {
+  position: relative;
+}
+
+.btn-share-strong {
+ position: absolute;
+    /* top: 12px; */
+    right: 0px;
+    z-index: 30;
+    --background: #15384e;
+    --color: #ffffff;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+.btn-share-strong:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.40);
+}
+
+.btn-share-strong ion-icon {
+  font-size: 22px;
+}
+.product-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(21, 56, 78, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  height: 100%;
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 20px rgba(21, 56, 78, 0.25);
+  }
+}
+
+.product-img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  border-bottom: 1px solid #eee;
+}
+
+ion-card-header {
+  padding-bottom: 4px;
+}
+
+ion-card-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #15384e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+ion-card-subtitle {
+  font-size: 13px;
+  color: #666;
+  height: 36px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ion-card-content {
+//   padding-top: 0;
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+// }
+ion-card-content {
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.price {
+  font-weight: 700;
+  color: #15384e;
+  font-size: 15px;
+}
+
+.stock {
+  font-size: 13px;
+  font-weight: 600;
+  color: #28a745;
+}
+
+.out-of-stock {
+  color: #dc3545 !important;
+}
+
+.slider-container {
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+}
+
+.slider-wrapper {
+  display: flex;
+}
+
+.slider-image {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  object-fit: contain;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.price-original {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.price-discount {
+  color: #e91e63;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.price-alt {
+  color: #004b7a;
+  font-size: 0.9rem;
+}
+
+.out-of-stock {
+  color: red;
+  font-weight: bold;
+}
+
+.precios-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+/* Tablets y pantallas grandes → ajustes de altura */
+@media screen and (min-width: 768px) {
+  .product-card {
+    margin: 4px;
+  }
+  .slider-image {
+    height: 220px;
+  }
+  ion-card-title {
+    font-size: 17px;
+  }
+  ion-card-subtitle {
+    font-size: 14px;
+  }
+}
+/* =========================
+   FAB CARRITO
+   ========================= */
+
+.cart-fab {
+  margin-bottom: 16px;   // separa del borde inferior
+  margin-right: 12px;    // separa del borde derecho
+  z-index: 999;          // sobre cards e infinite scroll
+}
+
+/* Botón del carrito */
+.cart-fab ion-fab-button {
+  --background: #15384e;          // mismo color que toolbar
+  --background-hover: #1f4f6d;
+  --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  width: 56px;
+  height: 56px;
+}
+
+/* Ícono */
+.cart-fab ion-icon {
+  font-size: 24px;
+  color: #ffffff;
+}
+
+/* Badge de cantidad */
+.cart-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  border-radius: 999px;
+  background: #e53935; // rojo elegante
+  color: #ffffff;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+/* =========================
+   CONTROLES CARRITO CARD
+   ========================= */
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Cantidad */
+.cart-qty {
+  min-width: 26px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #15384e;
+}
+
+/* Botón carrito */
+.add-cart-btn {
+  --border-radius: 8px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+/* Ajuste botones + y - */
+.cart-controls ion-button {
+  --padding-start: 6px;
+  --padding-end: 6px;
+}
+
+///////
+/// 
+/* =========================
+   CONTROLES CARRITO PRO
+   ========================= */
+
+.cart-controls-advanced {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.qty-value {
+  min-width: 32px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #15384e;
+}
+
+.btn-add-cart {
+  --border-radius: 8px;
+  font-weight: 600;
+}
+
+/* =========================
+   PARAMETROS SOLO VISUALES
+========================= */
+
+.producto-parametros {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.parametro {
+  margin-bottom: 14px;
+}
+
+.parametro-nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+/* contenedor de chips */
+.parametro-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* chip visual */
+.opcion-chip {
+  background: #f4f5f8;
+  border: 1px solid #dcdcdc;
+  color: #333;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* sin hover, sin focus, sin click */
+.opcion-chip:hover,
+.opcion-chip:active,
+.opcion-chip:focus {
+  background: #f4f5f8;
+  border-color: #dcdcdc;
+  color: #333;
+}

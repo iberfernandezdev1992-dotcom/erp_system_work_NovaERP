@@ -1,0 +1,54 @@
+// ---------- HEADER Y TOOLBAR ----------
+ion-toolbar#global {
+  --background: #15384e;
+  --color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+
+  .logo {
+  height: 80px;
+
+    object-fit: contain;
+    margin: auto;
+  }
+}
+.empty-cart {
+  text-align: center;
+  margin-top: 40%;
+  color: #999;
+
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 12px;
+  }
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  span {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 600;
+  }
+}
+
+.cart-footer {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.total {
+  font-size: 18px;
+  text-align: center;
+}
+.btn-clear-cart {
+  margin: 0 auto;
+  font-size: 13px;
+}

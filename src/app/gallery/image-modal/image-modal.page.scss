@@ -1,0 +1,93 @@
+/* Contenedor del modal */
+.modal-content {
+  --background: #f9f9f9;
+  padding: 12px;
+}
+
+/* Contenedor del slider */
+.slider-container {
+  width: 100%;
+  overflow: hidden; 
+  border-radius: 12px;
+  margin-bottom: 16px;
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* Wrapper para imágenes */
+.slider-wrapper {
+  display: flex;
+  gap: 8px; /* menos espacio entre imágenes */
+  transition: transform 0.25s ease; 
+}
+
+/* Cada imagen del slider */
+.slider-image {
+  flex: 0 0 100%;
+  object-fit: contain;
+  max-height: 80vh; /* más alto para ocupar más espacio */
+  border-radius: 8px;
+  user-select: none;
+  cursor: grab;
+  transition: none;
+}
+
+/* Zoom ligero al tocar o hover */
+.slider-image:active,
+.slider-image:hover {
+  transform: scale(1.05);
+}
+
+/* Imagen activa */
+.slider-image.active {
+  border: 2px solid #15384e;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Indicadores del slider */
+.slider-indicators {
+  position: absolute;
+  bottom: 12px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background-color: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.dot.active {
+  background-color: #15384e;
+}
+
+/* Tarjeta de detalles del producto */
+.product-card-modal {
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  background-color: #ffffff;
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.product-card-modal ion-card-header {
+  font-weight: 600;
+  color: #15384e;
+  font-size: 16px;
+}
+
+.product-card-modal ion-card-content p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #555;
+}

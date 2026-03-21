@@ -1,0 +1,206 @@
+<ion-header style="background: #ffffff;">
+  <ion-toolbar id="global" style="--background: #15384e;">
+    <img src="assets/onboarding/white.png" class="logo" alt="Logo Librería" />
+  </ion-toolbar>
+
+  <ion-grid class="ion-padding">
+    <ion-row class="ion-align-items-center">
+      <ion-col size="9">
+        <ion-searchbar [(ngModel)]="searchTerm" placeholder="Buscar productos" animated color="light"
+          showClearButton="always" (ionClear)="resetBusqueda()">
+        </ion-searchbar>
+      </ion-col>
+      <ion-col size="3">
+        <ion-button expand="block" id="global" (click)="buscarDesdeBoton()">
+          Buscar
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-header>
+
+<ion-content #content>
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="cart-fab" *ngIf="cartHasItems">
+    <ion-fab-button (click)="irAlCarrito()">
+      <ion-icon name="cart-outline"></ion-icon>
+
+      <ion-badge class="cart-badge">
+        {{ cartQuantity }}
+      </ion-badge>
+    </ion-fab-button>
+  </ion-fab>
+<ion-grid>
+  <ion-row>
+    <ion-col size="12" size-sm="6" size-md="4" size-lg="3"
+      *ngFor="let producto of productosFiltrados">
+
+      <ion-card class="product-card"
+        button
+        (click)="openModal(producto, $event)">
+
+        <!-- 🔥 BOTÓN COMPARTIR MÁS VISIBLE -->
+        <ion-button
+          fill="solid"
+          color="light"
+          class="btn-share-strong"
+          (click)="compartirProducto(producto, $event)">
+          <ion-icon name="share-social"></ion-icon>
+        </ion-button>
+
+        <!-- Imágenes del producto -->
+        <div class="slider-container" *ngIf="workOnline; else offlineImage">
+          <div class="slider-wrapper">
+            <img *ngFor="let img of producto.galeria"
+              [src]="img.src"
+              [alt]="img.title"
+              class="slider-image" />
+          </div>
+        </div>
+
+        <ng-template #offlineImage>
+          <div class="slider-container">
+            <ng-container *ngIf="producto.galeria?.length; else singleImage">
+              <div class="slider-wrapper">
+                <img *ngFor="let img of producto.galeria"
+                  [src]="img.src && img.src.trim() !== '' ? img.src : producto.imagen"
+                  [alt]="img.title"
+                  class="slider-image"
+                  (click)="openModal(producto, $event)" />
+              </div>
+            </ng-container>
+
+            <ng-template #singleImage>
+              <img *ngIf="producto.imagen"
+                [src]="producto.imagen"
+                [alt]="producto.nombre"
+                class="slider-image"
+                (click)="openModal(producto, $event)" />
+            </ng-template>
+          </div>
+        </ng-template>
+
+        <ion-card-header>
+          <ion-card-title>
+            {{ producto.nombre }}
+            <div style="padding-top: 5px;"></div>
+            <span style="color: #666666;">
+              {{ producto.codigos }}
+            </span>
+          </ion-card-title>
+
+          <ion-card-subtitle>
+            {{ producto.descripcion }}
+          </ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <!-- 🔹 PRECIOS SOLO PARA VENDEDOR -->
+          <div class="precios-container"
+            *ngIf="user?.rol === 'vendedor'">
+
+            <div *ngIf="producto?.precio != null">
+              <strong>Precio Docena:</strong><br />
+              {{ producto.precio }} Bs
+            </div>
+
+            <div *ngIf="producto?.precio1 != null">
+              <strong>Precio Cajon:</strong><br />
+              {{ producto.precio1 }} Bs
+            </div>
+
+            <div *ngIf="producto?.precio2 != null">
+              <strong>Precio Volumen:</strong><br />
+              {{ producto.precio2 }} Bs
+            </div>
+
+          </div>
+
+          <!-- 🔹 STOCK -->
+          <p class="stock"
+            [class.out-of-stock]="producto.stock !== 'EN STOCK'">
+            {{ producto.stock }}
+          </p>
+
+          <!-- 🔹 CONTROLES DE CARRITO -->
+          <div class="cart-controls-advanced"
+            (click)="$event.stopPropagation()"
+            *ngIf="producto.stock === 'EN STOCK'; else sinStock">
+
+            <!-- Parámetros -->
+            <div class="producto-parametros"
+              *ngIf="producto.parametros?.length">
+
+              <div class="parametro"
+                *ngFor="let parametro of producto.parametros">
+
+                <div class="parametro-nombre">
+                  {{ parametro.nombre }}
+                </div>
+
+                <div class="parametro-opciones">
+                  <span class="opcion-chip"
+                    *ngFor="let opcion of parametro.opciones">
+                    {{ opcion }}
+                  </span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Cantidad -->
+            <div class="qty-row"
+              *ngIf="user?.rol === 'app_cliente'">
+
+              <ion-button fill="outline"
+                size="small"
+                (click)="decrementarCantidad(producto, $event)">
+                <ion-icon name="remove-outline"></ion-icon>
+              </ion-button>
+
+              <span class="qty-value">
+                {{ getCantidadSeleccionada(producto) }}
+              </span>
+
+              <ion-button fill="outline"
+                size="small"
+                (click)="incrementarCantidad(producto, $event)">
+                <ion-icon name="add-outline"></ion-icon>
+              </ion-button>
+
+            </div>
+
+            <!-- Botón agregar -->
+            <ion-button
+              *ngIf="user?.rol === 'app_cliente'"
+              expand="block"
+              color="primary"
+              size="small"
+              class="btn-add-cart"
+              (click)="confirmarAgregarAlCarrito(producto, $event)">
+              Agregar al carrito
+            </ion-button>
+
+          </div>
+
+          <!-- 🔻 SIN STOCK -->
+          <ng-template #sinStock>
+            <div class="cart-controls disabled-stock">
+              <span class="sin-stock-text">
+                Sin stock
+              </span>
+            </div>
+          </ng-template>
+
+        </ion-card-content>
+
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+  <!-- Infinite Scroll -->
+  <ion-infinite-scroll *ngIf="showInfiniteScroll" #infiniteScroll threshold="100px" (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Cargando más productos...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>

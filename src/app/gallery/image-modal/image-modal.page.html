@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ producto.nombre }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="cerrarModal()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="modal-content">
+
+  <!-- Slider de imágenes -->
+  <div #zoomContainer class="slider-container">
+
+    <div class="slider-wrapper" [style.transform]="'translateX(-' + activeIndex * 100 + '%)'">
+      <ng-container *ngIf="(producto.galeria?.length > 0 ? producto.galeria : [producto.imagen]) as galeria">
+        <img *ngFor="let img of galeria; let i = index"
+             [src]="img.src && img.src.trim() !== '' ? img.src : producto.imagen"
+             [alt]="img.title || producto.nombre"
+             class="slider-image" />
+      </ng-container>
+    </div>
+
+    <!-- Dots indicadores -->
+    <div class="slider-indicators" *ngIf="producto.galeria?.length || producto.imagen">
+      <span *ngFor="let img of (producto.galeria?.length ? producto.galeria : [producto.imagen]); let i = index"
+            [class.active]="i === activeIndex"
+            (click)="goToImage(i)"
+            class="dot"></span>
+    </div>
+
+  </div>
+
+  <!-- Tarjeta de detalles -->
+  <!-- <ion-card class="product-card-modal">
+    <ion-card-header>
+      <ion-card-subtitle>{{ producto.descripcion }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Stock:</strong> {{ producto.stock }}</p>
+      <p *ngIf="producto.precio">Precio Docena: {{ producto.precio }} Bs</p>
+      <p *ngIf="producto.precio1">Precio Cajon: {{ producto.precio1 }} Bs</p>
+      <p *ngIf="producto.precio2">Precio Volumen: {{ producto.precio2 }} Bs</p>
+    </ion-card-content>
+  </ion-card> -->
+</ion-content>

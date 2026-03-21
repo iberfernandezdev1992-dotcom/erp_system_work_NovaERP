@@ -1,0 +1,18 @@
+
+.custom-tab-bar {
+//   --background: white;
+  --color: #666; /* Color texto e iconos inactivos */
+  --color-selected: white;
+   --background: #15384e;
+}
+
+// .custom-tab-bar ion-tab-button {
+//   --background: transparent;
+//   --color: #666; /* Icono y texto inactivo */
+// }
+
+.custom-tab-bar ion-tab-button.ion-selected {
+  --background: #15384e; /* Fondo tab seleccionado */
+  --color: white; /* Icono y texto seleccionado */
+  border-radius: 10px 10px 0 0; /* Opcional, esquinas redondeadas arriba */
+}

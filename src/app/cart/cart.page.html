@@ -1,0 +1,70 @@
+<ion-header class="header-double-segments">
+  <ion-toolbar id="global">
+    <img src="assets/onboarding/white.png" class="logo" alt="Logo Librería" />
+  </ion-toolbar>
+
+
+</ion-header>
+
+
+<ion-content>
+
+  <!-- 🛒 Carrito vacío -->
+  <div class="empty-cart" *ngIf="cartItems.length === 0">
+    <ion-icon name="cart-outline"></ion-icon>
+    <p>Tu carrito está vacío</p>
+  </div>
+
+  <!-- 📦 Lista de productos -->
+  <ion-list *ngIf="cartItems.length > 0">
+
+    <ion-item *ngFor="let item of cartItems">
+      <ion-label>
+        <h2>{{ item.name }}</h2>
+        <p>Código: {{ item.codigos }}</p>
+        <!-- <p>Precio: {{ item.price }} Bs</p>
+        <p>Subtotal: <strong>{{ item.subtotal }} Bs</strong></p> -->
+      </ion-label>
+
+      <!-- Controles -->
+      <div class="qty-controls">
+        <ion-button fill="clear" (click)="decrease(item)">
+          <ion-icon name="remove-outline"></ion-icon>
+        </ion-button>
+
+        <span>{{ item.quantity }}</span>
+
+        <ion-button fill="clear" (click)="increase(item)">
+          <ion-icon name="add-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <ion-button fill="clear" color="danger" (click)="remove(item)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+
+    </ion-item>
+  </ion-list>
+
+</ion-content>
+
+<!-- 🧾 Footer con total -->
+<ion-footer *ngIf="cartItems.length > 0">
+  <ion-toolbar>
+    <div class="cart-footer">
+
+      <!-- <div class="total">
+        Total: <strong>{{ total | number:'1.2-2' }} Bs</strong>
+      </div> -->
+
+      <ion-button expand="block" color="primary" (click)="confirmarCompra()">
+        Confirmar
+      </ion-button>
+
+      <ion-button size="small" color="medium" fill="clear" class="btn-clear-cart" (click)="clearCart()">
+        Vaciar carrito
+      </ion-button>
+
+    </div>
+  </ion-toolbar>
+</ion-footer>

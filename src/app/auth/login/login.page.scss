@@ -1,0 +1,125 @@
+.login-wrapper {
+  max-width: 420px;
+  width: 100%;
+  margin: auto;
+  padding: 50px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInSlideUp 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+@keyframes fadeInSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.register-cta {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+
+  ion-button {
+    margin-left: 6px;
+    --border-width: 1px;
+    --border-radius: 20px;
+  }
+}
+.input-item {
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  height: 55px;               /* Más compacto */
+  width: 100%;
+  max-width: 420px;
+  --padding-start: 16px;
+  --padding-end: 70px;
+}
+
+ion-input {
+  font-size: 16px;
+  color: #333333;
+  height: 100%;
+  padding: 0;
+  width: 100%;
+}
+
+/* Placeholder más visible */
+ion-input::part(native)::-webkit-input-placeholder {
+  color: #666666;
+  font-size: 15px;
+  opacity: 1;
+}
+ion-input::part(native):-moz-placeholder {
+  color: #666666;
+  font-size: 15px;
+  opacity: 1;
+}
+ion-input::part(native)::-moz-placeholder {
+  color: #666666;
+  font-size: 15px;
+  opacity: 1;
+}
+ion-input::part(native):-ms-input-placeholder {
+  color: #666666;
+  font-size: 15px;
+  opacity: 1;
+}
+
+/* Error input */
+ion-input.invalid {
+  --color: #d93025;
+}
+
+.error-msg {
+  color: #d93025;
+  font-size: 13px;
+  margin-top: -10px;
+  margin-bottom: 10px;
+  margin-left: 20px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  --background: #15384e;
+  --background-hover: #122e3e;
+  font-weight: 700;
+  border-radius: 25px;
+  font-size: 18px;
+  margin-top: 24px;
+}
+
+.logo {
+  width: 150px;
+  margin-bottom: 28px;
+}
+
+.welcome-title {
+  font-size: 24px;
+  color: #15384e;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.welcome-subtitle {
+  font-size: 16px;
+  color: #444444;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.guest-access {
+  margin-top: 10px;
+  text-align: center;
+
+  ion-button {
+    color: #15384e;
+    font-weight: 600;
+    font-size: 15px;
+  }
+}

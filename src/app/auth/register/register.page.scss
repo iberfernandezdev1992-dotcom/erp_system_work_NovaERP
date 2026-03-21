@@ -1,0 +1,70 @@
+.register-content {
+  --background: #f9fafb;
+}
+
+.register-wrapper {
+  padding: 24px;
+  text-align: center;
+}
+
+.logo {
+  width: 90px;
+  margin: 30px auto 10px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.input-item {
+  --background: #ffffff;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  padding-inline: 10px;
+}
+
+ion-input.invalid {
+  --highlight-color-focused: #ef4444;
+}
+
+.error-msg {
+  text-align: left;
+  font-size: 12px;
+  color: #ef4444;
+  margin: 0 0 10px 10px;
+}
+
+.btn-primary {
+  margin-top: 20px;
+}
+
+.login-link {
+  margin-top: 24px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Back personalizado */
+.back-custom {
+  position: absolute;
+  top: 20px;
+  left: 16px;
+  z-index: 20;
+
+  --background: #ffffff;
+  --color: #1f2937;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --padding-start: 10px;
+  --padding-end: 10px;
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
